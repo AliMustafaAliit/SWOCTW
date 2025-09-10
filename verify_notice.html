@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+{% block title %}تفعيل البريد الإلكتروني{% endblock %}
+{% block content %}
+<section class="card" style="max-width:640px;margin-inline:auto">
+  <h3>تفعيل البريد الإلكتروني</h3>
+  <div class="content">
+    <p class="muted">تم إنشاء حسابك، لكنك تحتاج لتفعيل بريدك الإلكتروني قبل استخدام الحاسبة.</p>
+    <ul class="muted" style="line-height:1.9">
+      <li>راجع بريدك الوارد والرسائل غير المرغوبة (Spam).</li>
+      <li>إن لم يصلك الرابط أو انتهت صلاحيته، يمكنك إعادة الإرسال أدناه.</li>
+    </ul>
+    <form method="post" action="{{ url_for('resend_verification') }}">
+      <button class="btn accent" type="submit">إعادة إرسال رابط التفعيل</button>
+    </form>
+  </div>
+</section>
+{% endblock %}

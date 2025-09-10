@@ -1,0 +1,15 @@
+<!doctype html>
+<html dir="rtl" lang="ar">
+  <body style="font-family:system-ui,Segoe UI,Arial">
+    <h2>تفعيل حسابك</h2>
+    <p>مرحبًا {{ user.email }}،</p>
+    <p>اضغط الزر أدناه لتفعيل حسابك (ينتهي الرابط خلال 48 ساعة):</p>
+    <p>
+      <a href="{{ link }}" style="background:#c9a227;color:#2f260a;padding:10px 16px;border-radius:10px;text-decoration:none">
+        تفعيل الحساب
+      </a>
+    </p>
+    <p>أو افتح الرابط مباشرة:</p>
+    <p><a href="{{ link }}">{{ link }}</a></p>
+  </body>
+</html>

@@ -1,0 +1,43 @@
+{% extends "base.html" %}
+{% block title %}لوحة الإدارة{% endblock %}
+{% block content %}
+<section class="card">
+  <h3>لوحة الإدارة</h3>
+  <div class="content">
+    <div class="table-wrap">
+      <table class="table">
+        <thead>
+          <tr>
+            <th>ID</th><th>البريد</th><th>اشتراك</th><th>أدمن؟</th><th>إجراءات</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for u in users %}
+          <tr>
+            <td>{{ u.id }}</td>
+            <td>{{ u.email }}</td>
+            <td>{{ u.subscription_status or 'free' }}</td>
+            <td>{{ '✔' if u.is_admin else '—' }}</td>
+            <td>
+              <form method="post" action="{{ url_for('admin_toggle_subscription', user_id=u.id) }}" style="display:inline">
+                <button class="btn" type="submit">تبديل الاشتراك</button>
+              </form>
+              {% if u.id != current_user.id %}
+              <form method="post" action="{{ url_for('admin_toggle_admin', user_id=u.id) }}" style="display:inline">
+                <button class="btn" type="submit">تبديل أدمن</button>
+              </form>
+              <form method="post" action="{{ url_for('admin_delete_user', user_id=u.id) }}" style="display:inline" onsubmit="return confirm('حذف المستخدم نهائيًا؟')">
+                <button class="btn dangerBtn" type="submit">حذف</button>
+              </form>
+              {% endif %}
+            </td>
+          </tr>
+          {% else %}
+          <tr><td colspan="5">لا يوجد مستخدمون بعد.</td></tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+{% endblock %}

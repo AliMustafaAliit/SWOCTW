@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{% block title %}حاسبة مساحة التصميم – AI/EPS ⇢ JPG{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <header>
+    <div class="container bar">
+      <div class="brand">
+        <div class="logo" aria-hidden="true">
+          <picture>
+            <source srcset="{{ url_for('static', filename='logo.svg') }}?v={{ asset_ver('logo.svg') }}" type="image/svg+xml">
+            <img
+              src="{{ url_for('static', filename='logo.png') }}?v={{ asset_ver('logo.png') }}"
+              alt="Logo"
+              onerror="this.style.opacity=0.35; this.alt='Logo not found';"
+            />
+          </picture>
+        </div>
+        <div>
+          <div>حاسبة مساحة & وزن/سُمك</div>
+        </div>
+      </div>
+      <nav class="nav">
+        {% block nav %}
+        {% if current_user.is_authenticated %}
+          <span class="muted">مرحبًا، {{ current_user.email }}</span>
+          {% if current_user.is_admin %}
+            <a class="btn" href="{{ url_for('admin_dashboard') }}">لوحة الإدارة</a>
+          {% endif %}
+          <a class="btn ghost" href="{{ url_for('profile') }}">حسابي</a>
+          <a class="btn accent" href="{{ url_for('logout') }}">تسجيل الخروج</a>
+        {% else %}
+          <a class="btn ghost" href="{{ url_for('login') }}">تسجيل الدخول</a>
+          <a class="btn accent" href="{{ url_for('register') }}">إنشاء حساب</a>
+        {% endif %}
+        {% endblock %}
+      </nav>
+    </div>
+
+    {% if current_user.is_authenticated and not current_user.is_verified %}
+    <div class="container">
+      <div class="card" style="margin-top:10px;border:1px solid rgba(201,162,39,.35)">
+        <div class="content" style="display:flex;gap:10px;align-items:center;justify-content:space-between">
+          <span class="muted">لم يتم تفعيل بريدك الإلكتروني بعد. لن تعمل الحاسبة حتى تُفعّل حسابك.</span>
+          <form method="post" action="{{ url_for('resend_verification') }}">
+            <button class="btn">إعادة إرسال رابط التفعيل</button>
+          </form>
+        </div>
+      </div>
+    </div>
+    {% endif %}
+  </header>
+
+  <main class="container">
+    {% block content %}{% endblock %}
+  </main>
+
+  <footer class="container">© مشروعك – واجهة HTML/CSS/JS خفيفة • Flask + ImageMagick</footer>
+
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,11 @@
+{% extends "base.html" %}
+{% block title %}حسابي{% endblock %}
+{% block content %}
+<section class="card">
+  <h3>حسابي</h3>
+  <div class="content">
+    <p class="muted">البريد: {{ current_user.email }}</p>
+    <p class="muted">حالة الاشتراك: {{ current_user.subscription_status or 'free' }}</p>
+  </div>
+</section>
+{% endblock %}

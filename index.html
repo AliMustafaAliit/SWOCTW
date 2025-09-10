@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block title %}حاسبة مساحة التصميم – AI/EPS ⇢ JPG{% endblock %}
+
+{% block content %}
+  <section class="hero">
+    <div class="banner card">
+      <h1>ارفع ملف AI/EPS وسنحوّله على الخادم إلى JPG لحساب المساحة بدقة</h1>
+    </div>
+  </section>
+
+  <div class="grid">
+    <!-- يسار: الرفع والمعالجة -->
+    <section class="card" aria-label="المعالجة: رفع وتحويل">
+      <h3>المعالجة: رفع وتحويل إلى JPG (على الخادم)</h3>
+      <div class="content">
+        <div class="row">
+          <div class="field">
+            <label for="vectorFile">ملف AI/EPS (أسود على أبيض أو العكس)</label>
+            <input type="file" id="vectorFile" accept=".ai,.eps" {% if not current_user.is_authenticated %}disabled{% endif %} />
+            {% if not current_user.is_authenticated %}
+              <small class="note">سجّل دخولك لاستخدام الحاسبة.</small>
+            {% endif %}
+          </div>
+          <div class="field">
+            <label for="bwMode">اتجاه الألوان</label>
+            <select id="bwMode">
+              <option value="1">تصميم أسود على خلفية بيضاء</option>
+              <option value="0">تصميم أبيض على خلفية سوداء</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <!-- تم استبدال مساحة الهدف بالعتبة للون الأبيض -->
+            <label for="whitenessLevel">العتبة للون الأبيض (1–128)</label>
+            <input type="number" id="whitenessLevel" value="128" min="1" max="128" step="1" />
+          </div>
+          <div class="field">
+            <label>&nbsp;</label>
+            {% if not current_user.is_authenticated %}
+              <a class="btn ghost" href="{{ url_for('login') }}">سجّل دخولك لاستخدام الحاسبة</a>
+            {% elif not current_user.is_verified %}
+              <a class="btn ghost" href="{{ url_for('verify_notice') }}">فعّل بريدك لاستخدام الحاسبة</a>
+            {% else %}
+              <button id="calculateBtn" class="btn accent">حساب المساحة</button>
+            {% endif %}
+          </div>
+        </div>
+
+        <div id="loadingMessage" class="loading hidden">جارٍ التحويل على الخادم…</div>
+
+        <div class="canvas-wrap">
+          <img id="convertedImage" alt="معاينة الصورة المحوّلة" />
+        </div>
+
+        <div class="stats">
+          <div class="stat"><span class="muted">حجم الصورة</span><b id="imgSize">—</b></div>
+          <div class="stat"><span class="muted">المساحة السوداء</span><b id="blackArea">—</b></div>
+          <div class="stat"><span class="muted">درجة البياض المختارة</span><b id="whitenessUsed">—</b></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- يمين: الحساب الفيزيائي -->
+    <aside class="card" aria-label="الحساب: وزن ⇄ سُمك (ذهب 21k)">
+      <h3>الحساب: وزن ⇄ سُمك</h3>
+      <div class="content">
+        <div class="row">
+          <div class="field">
+            <label for="areaMm2">المساحة (مم²)</label>
+            <input type="text" id="areaMm2" disabled />
+          </div>
+          <div class="field">
+            <label for="areaCm2">المساحة (سم²)</label>
+            <input type="text" id="areaCm2" disabled />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="materialPreset">المعدن</label>
+            <select id="materialPreset">
+              <option value="gold_21k" selected>ذهب عيار 21</option>
+            </select>
+            <small class="muted" id="materialNote"></small>
+          </div>
+          <div class="field">
+            <label>سُمك مرجعي (مم)</label>
+            <input type="text" value="0.1" disabled />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="targetWeight">أدخل وزنًا مطلوبًا (غ)</label>
+            <input type="number" id="targetWeight" placeholder="مثال: 10" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label>→ السُمك الناتج (مم)</label>
+            <input type="text" id="thicknessOut" disabled />
+          </div>
+        </div>
+
+        <div class="row">
+          <div class="field">
+            <label for="targetThickness">أدخل سُمكًا مطلوبًا (مم)</label>
+            <input type="number" id="targetThickness" placeholder="مثال: 0.5" min="0" step="0.01" />
+          </div>
+          <div class="field">
+            <label>→ الوزن الناتج (غ)</label>
+            <input type="text" id="weightOut" disabled />
+          </div>
+        </div>
+
+        <div class="divider"></div>
+        <button id="calcBtn" class="btn accent" type="button">احسب الآن</button>
+      </div>
+    </aside>
+  </div>
+{% endblock %}
+
+{% block scripts %}
+  <script src="{{ url_for('static', filename='script.js') }}?v={{ asset_ver('script.js') }}"></script>
+{% endblock %}
